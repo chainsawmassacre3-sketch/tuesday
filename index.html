@@ -58,7 +58,7 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
 body{-webkit-font-smoothing:antialiased;overflow-x:clip}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 a{color:inherit}
@@ -81,6 +81,10 @@ a{color:inherit}
 .sw{position:relative;height:var(--sw-h,240vh)}
 .sw-in{position:sticky;top:0;height:100svh;display:flex;align-items:center;padding:0 8vw}
 .sw-text span{transition:opacity .3s}
+
+/* не рисуем то, что далеко за экраном */
+.off *{animation-play-state:paused!important}
+.carousel{overscroll-behavior-x:contain}
 
   :root{ --cream:#fff6f1; --blush:#fbdfe0; --petal:#f5aebb; --rose:#e97790; --raspberry:#c23b63; --wine:#5a1c36; --ink:#4a1730; --muted:#a2788a; }
   body{ background:var(--cream); color:var(--ink); font-family:Onest,-apple-system,"Segoe UI",sans-serif; }
@@ -618,6 +622,7 @@ const IS_APPLE = /iPhone|iPad|iPod|Macintosh/i.test(navigator.userAgent);
 const GCAL = t => "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent("Ужин") +
   "&dates=20261208T" + String(+t.slice(0, 2) - 5).padStart(2, "0") + t.slice(2) + "00Z/20261208T190000Z" +
   "&details=" + encodeURIComponent("Вторник, 8 декабря. Окончание не планируется.") + "&location=" + encodeURIComponent("Место — сюрприз");
+const ICSW = t => "webcal://" + location.host + new URL("ics/dinner-" + t + ".ics", location.href).pathname;
 const ICS = t => "ics/dinner-" + t + ".ics";
 const TIMES = { "1900": "19:00", "1930": "19:30", "2000": "20:00", "2030": "20:30" };
 
@@ -626,7 +631,7 @@ function carnation(svg, palette, stroke) {
   const NS = "http://www.w3.org/2000/svg", L = palette.length;
   svg.setAttribute("viewBox", "-100 -100 200 200");
   palette.forEach((c, i) => {
-    const r = 94 - i * (72 / L), n = 8 + i * 2, a = 0.085 + i * 0.008, ph = i * 0.9, N = 600;
+    const r = 94 - i * (72 / L), n = 8 + i * 2, a = 0.085 + i * 0.008, ph = i * 0.9, N = 400;
     let d = "";
     for (let k = 0; k <= N; k++) {
       const t = (k / N) * Math.PI * 2;
@@ -655,6 +660,7 @@ function _check() {
   const H = innerHeight;
   _sections.forEach(s => {
     const r = s.getBoundingClientRect();
+    s.classList.toggle("off", r.bottom < -300 || r.top > H + 300);
     if (r.bottom < 0 || r.top > H * 0.88) return;
     s.querySelectorAll(".reveal:not(.in)").forEach(el => el.classList.add("in"));
     const n = s.dataset.screen;
@@ -840,7 +846,7 @@ if (/Instagram|FBAN|FBAV|Line\/|VK/i.test(navigator.userAgent)) {
   single($("times"), v => {
     time = v; setClock(v); $("t-when").textContent = "вторник, 8 декабря · " + TIMES[v];
     say("say5", "Записано. Остальное — за мной.");
-    if (IS_APPLE) { cta.href = ICS(v); cta.removeAttribute("target"); } else { cta.href = GCAL(v); cta.target = "_blank"; cta.rel = "noopener"; }
+    if (IS_APPLE) { cta.href = ICSW(v); cta.removeAttribute("target"); } else { cta.href = GCAL(v); cta.target = "_blank"; cta.rel = "noopener"; }
     cta.classList.remove("disabled"); hint.textContent = IS_APPLE ? "Откроется окно — нажми «Добавить»" : "Откроется календарь — нажми «Сохранить»";
     pick("время", TIMES[v]); track("time", TIMES[v]);
   });
