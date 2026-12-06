@@ -390,7 +390,7 @@ a{color:inherit}
 </defs></svg>
 
 <section class="hero" data-screen="1">
-  <div class="sf" id="sf"><div class="top"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19"/><path class="nd" d="M24 9l5 15h-10z"/><circle cx="24" cy="24" r="2" fill="#5a1c36" stroke="none"/></svg><b>Открой в Safari</b></div><p>Здесь страница работает с ошибками и дёргается. Её нужно открыть в Safari. Нажми кнопку.</p><a class="go" id="sf-go" href="#">Открыть в Safari</a><small>Не открылось? Нажми ⋯ вверху и выбери «Открыть в Safari».</small></div>
+  <div class="sf" id="sf"><div class="top"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19"/><path class="nd" d="M24 9l5 15h-10z"/><circle cx="24" cy="24" r="2" fill="#5a1c36" stroke="none"/></svg><b>Открой в Safari</b></div><p>Здесь страница работает с ошибками и дёргается. Её нужно открыть в Safari. Нажми кнопку.</p><a class="go" id="sf-go" href="#">Открыть в Safari</a><small>Не открылось? Нажми ⋯ вверху и выбери «Открыть в Safari».</small><button class="x" id="sf-x" type="button">Я уже в Safari</button></div>
   <div class="txt">
     <div class="eyebrow reveal">Приглашение · вторник, 8 декабря</div>
     <h1 class="reveal d1">Ты рассказала мне сон.<br>Давай <span class="hand"><svg class="flower" id="f1" aria-hidden="true"></svg>накроем</span> для него стол.</h1>
@@ -930,6 +930,7 @@ if (/Instagram|FBAN|FBAV|Line\/|VK/i.test(navigator.userAgent)) {
   (function () {
     if (!IS_APPLE || !/[?&]tg(&|=|$)/.test(location.search)) return;
     const sf = $("sf"); sf.classList.add("on"); document.documentElement.style.overflow = "hidden";
+    $("sf-x").addEventListener("click", () => { sf.style.display = "none"; document.documentElement.style.overflow = ""; });
     $("sf-go").href = "x-safari-https://" + location.host + location.pathname + "?s=1";
   })();
 </script>
