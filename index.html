@@ -620,7 +620,7 @@ a{color:inherit}
 const TRACK_URL = "https://bold-sound-bf69.chainsawmassacre3.workers.dev"; // например "https://invite-stats.<ник>.workers.dev"
 
 const _qs = new URLSearchParams(location.search);
-try { if (_qs.has("me")) localStorage.setItem("notrack", "1"); } catch (e) {}
+try { if (_qs.get("me") === "0") localStorage.removeItem("notrack"); else if (_qs.has("me")) localStorage.setItem("notrack", "1"); } catch (e) {}
 let _notrack = false; try { _notrack = localStorage.getItem("notrack") === "1"; } catch (e) {}
 const _sid = Math.random().toString(36).slice(2, 7);
 const _t0 = Date.now();
