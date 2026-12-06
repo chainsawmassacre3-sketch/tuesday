@@ -98,19 +98,19 @@ a{color:inherit}
   .down svg{ width:24px; height:24px; animation:nudge 2s ease-in-out infinite; }
   .down.off{ opacity:0; pointer-events:none; transform:translateY(12px); }
   @keyframes nudge{ 50%{ transform:translateY(4px); } }
-  .sf{ display:none; position:relative; z-index:5; flex-direction:column; align-items:stretch; gap:14px; margin:0 0 28px; padding:22px 20px 20px; border-radius:28px; background:var(--wine); color:var(--cream); box-shadow:0 18px 38px -14px rgba(90,28,54,.65); opacity:0; transform:translateY(-14px); }
-  .sf.on{ display:flex; animation:sfIn .9s .4s cubic-bezier(.2,.8,.2,1) forwards; }
-  @keyframes sfIn{ to{ opacity:1; transform:none } }
+  .sf{ display:none; position:fixed; inset:0; z-index:100; flex-direction:column; justify-content:center; align-items:stretch; gap:20px; padding:max(8vw,24px) max(8vw,24px) calc(max(8vw,24px) + env(safe-area-inset-bottom)); background:radial-gradient(120% 80% at 50% 15%,#7a2547,#3a0f26); color:var(--cream); opacity:0; overflow:auto; }
+  .sf.on{ display:flex; animation:sfIn .7s .2s ease forwards; }
+  @keyframes sfIn{ to{ opacity:1 } }
   .sf .top{ display:flex; align-items:center; gap:14px; }
-  .sf svg{ flex:0 0 58px; width:58px; height:58px; fill:none; stroke:var(--petal); stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+  .sf svg{ flex:0 0 72px; width:72px; height:72px; fill:none; stroke:var(--petal); stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
   .sf .nd{ transform-origin:24px 24px; animation:sfNeedle 3.2s ease-in-out infinite; fill:var(--petal); }
   @keyframes sfNeedle{ 0%,100%{ transform:rotate(-28deg) } 50%{ transform:rotate(52deg) } }
-  .sf b{ display:block; font-weight:700; font-size:26px; line-height:1.1; letter-spacing:-.02em; }
-  .sf p{ font-size:16px; line-height:1.4; color:#f3d6df; }
-  .sf .go{ display:block; text-align:center; padding:17px 20px; border-radius:999px; background:var(--petal); color:var(--wine); font-weight:700; font-size:18px; letter-spacing:.02em; text-decoration:none; animation:sfPulse 2.2s ease-in-out infinite; }
+  .sf b{ display:block; font-weight:700; font-size:34px; line-height:1.08; letter-spacing:-.025em; }
+  .sf p{ font-size:19px; line-height:1.4; color:#f3d6df; }
+  .sf .go{ display:block; text-align:center; padding:20px 20px; border-radius:999px; background:var(--petal); color:var(--wine); font-weight:700; font-size:20px; letter-spacing:.02em; text-decoration:none; animation:sfPulse 2.2s ease-in-out infinite; }
   @keyframes sfPulse{ 50%{ transform:scale(1.04) } }
   .sf small{ font-size:13px; line-height:1.4; color:#d9aebd; text-align:center; }
-  .sf .x{ position:absolute; top:-10px; right:-6px; width:30px; height:30px; border-radius:50%; background:var(--cream); color:var(--wine); font-size:18px; line-height:30px; box-shadow:0 3px 8px rgba(90,28,54,.3); }
+  .sf .x{ align-self:center; margin-top:6px; padding:8px 12px; font-size:14px; color:#d9aebd; text-decoration:underline; text-underline-offset:3px; }
   .eyebrow{ font-size:12px; letter-spacing:.26em; text-transform:uppercase; color:var(--muted); margin-bottom:20px; }
   h2{ font-weight:600; font-size:clamp(32px,9.4vw,76px); line-height:1.02; letter-spacing:-.035em; }
   h2 .hand{ font-size:1.14em; }
@@ -390,11 +390,11 @@ a{color:inherit}
 </defs></svg>
 
 <section class="hero" data-screen="1">
-  <div class="sf" id="sf"><div class="top"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19"/><path class="nd" d="M24 9l5 15h-10z"/><circle cx="24" cy="24" r="2" fill="#5a1c36" stroke="none"/></svg><b>Открой в Safari</b></div><p>Здесь страница работает с ошибками. Чтобы всё было плавно и календарь добавился, её нужно открыть в Safari. Нажми кнопку.</p><a class="go" id="sf-go" href="#">Открыть в Safari</a><small>Не открылось? Нажми ⋯ вверху и выбери «Открыть в Safari».</small><button class="x" id="sf-x" type="button" aria-label="Закрыть">×</button></div>
+  <div class="sf" id="sf"><div class="top"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19"/><path class="nd" d="M24 9l5 15h-10z"/><circle cx="24" cy="24" r="2" fill="#5a1c36" stroke="none"/></svg><b>Открой в Safari</b></div><p>Здесь страница работает с ошибками и дёргается. Её нужно открыть в Safari. Нажми кнопку.</p><a class="go" id="sf-go" href="#">Открыть в Safari</a><small>Не открылось? Нажми ⋯ вверху и выбери «Открыть в Safari».</small><button class="x" id="sf-x" type="button">Остаться здесь</button></div>
   <div class="txt">
     <div class="eyebrow reveal">Приглашение · вторник, 8 декабря</div>
     <h1 class="reveal d1">Ты рассказала мне сон.<br>Давай <span class="hand"><svg class="flower" id="f1" aria-hidden="true"></svg>накроем</span> для него стол.</h1>
-    <p class="sub reveal d2">Кафе, вкусная еда, разговоры и смех. Телепортироваться я пока не научился, ресторан будет у каждого свой. А стол у нас всё равно будет один.</p>
+    <p class="sub reveal d2">Вечер, вкусная еда, разговоры и смех. Телепортироваться я пока не научился, ресторан будет у каждого свой. А стол у нас всё равно будет один.</p>
   </div>
   <div class="marquee reveal d3"><div><span>кафе</span>·<span>ужин</span>·<span>смех</span>·<span>разговоры</span>·<span>пластинка</span>·<span>мечты</span>·<span>мы</span>·</div></div>
   <div class="scrollhint">↓ листай</div>
@@ -821,7 +821,7 @@ if (/Instagram|FBAN|FBAV|Line\/|VK/i.test(navigator.userAgent)) {
   });
 
   /* 1. пластинка */
-  const recSay = { "Михаил Киванука": "Хороший выбор. Согреет с первой секунды.", "Sade": "Тогда никто никуда не спешит.", "Лана Дель Рей": "Принято. Вечер будет слегка кинематографичным.", "Любая, на твой вкус": "Тогда удивлю. Или ты меня — как пойдёт." };
+  const recSay = { "Михаил Киванука": "Хороший выбор. Согреет с первой секунды.", "Sade": "Тогда никто никуда не спешит.", "Лана Дель Рей": "Принято. Вечер будет слегка кинематографичным.", "Любая, на твой вкус": "" };
   single($("covers"), (v, b) => { b.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }); $("t-music").textContent = v; say("say1", recSay[v]); pick("пластинка", v); });
 
   /* 2. заказ */
@@ -929,9 +929,9 @@ if (/Instagram|FBAN|FBAV|Line\/|VK/i.test(navigator.userAgent)) {
   /* подсказка «открой в Safari» — только для ссылки с ?tg (её отправляем в Телеграме) */
   (function () {
     if (!IS_APPLE || !/[?&]tg(&|=|$)/.test(location.search)) return;
-    const sf = $("sf"); sf.classList.add("on");
+    const sf = $("sf"); sf.classList.add("on"); document.documentElement.style.overflow = "hidden";
     $("sf-go").href = "x-safari-https://" + location.host + location.pathname + "?s=1";
-    $("sf-x").addEventListener("click", () => { sf.style.display = "none"; });
+    $("sf-x").addEventListener("click", () => { sf.style.display = "none"; document.documentElement.style.overflow = ""; });
   })();
 </script>
 </body>
