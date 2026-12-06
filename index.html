@@ -914,7 +914,7 @@ if (/Instagram|FBAN|FBAV|Line\/|VK/i.test(navigator.userAgent)) {
   })();
   /* подсказка «открой в Safari» — только для ссылки с ?tg (её отправляем в Телеграме) */
   (function () {
-    if (!IS_APPLE || !/[?&]tg/.test(location.search)) return;
+    if (!IS_APPLE || !/[?&]tg(&|=|$)/.test(location.search)) return;
     const sf = $("sf"); sf.classList.add("on");
     $("sf-go").href = "x-safari-https://" + location.host + location.pathname + "?s=1";
     $("sf-x").addEventListener("click", () => { sf.style.display = "none"; });
