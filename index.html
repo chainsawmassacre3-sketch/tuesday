@@ -95,6 +95,17 @@ a{color:inherit}
   .down svg{ width:24px; height:24px; animation:nudge 2s ease-in-out infinite; }
   .down.off{ opacity:0; pointer-events:none; transform:translateY(12px); }
   @keyframes nudge{ 50%{ transform:translateY(4px); } }
+  .sf{ display:none; position:relative; z-index:5; align-items:center; gap:12px; margin:0 0 26px; padding:14px 14px 14px 16px; border-radius:22px; background:var(--wine); color:var(--cream); box-shadow:0 14px 30px -12px rgba(90,28,54,.6); opacity:0; transform:translateY(-14px); }
+  .sf.on{ display:flex; animation:sfIn .9s .5s cubic-bezier(.2,.8,.2,1) forwards; }
+  @keyframes sfIn{ to{ opacity:1; transform:none } }
+  .sf svg{ flex:0 0 42px; width:42px; height:42px; fill:none; stroke:var(--petal); stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+  .sf .nd{ transform-origin:24px 24px; animation:sfNeedle 3.2s ease-in-out infinite; fill:var(--petal); }
+  @keyframes sfNeedle{ 0%,100%{ transform:rotate(-28deg) } 50%{ transform:rotate(52deg) } }
+  .sf b{ display:block; font-weight:600; font-size:15px; line-height:1.25; }
+  .sf small{ display:block; margin-top:3px; font-size:12.5px; line-height:1.35; color:#e7c2cf; }
+  .sf .go{ flex:0 0 auto; padding:10px 14px; border-radius:999px; background:var(--petal); color:var(--wine); font-weight:700; font-size:13px; text-decoration:none; animation:sfPulse 2.4s ease-in-out infinite; }
+  @keyframes sfPulse{ 50%{ transform:scale(1.07) } }
+  .sf .x{ position:absolute; top:-9px; right:-6px; width:26px; height:26px; border-radius:50%; background:var(--cream); color:var(--wine); font-size:16px; line-height:26px; box-shadow:0 3px 8px rgba(90,28,54,.3); }
   .eyebrow{ font-size:12px; letter-spacing:.26em; text-transform:uppercase; color:var(--muted); margin-bottom:20px; }
   h2{ font-weight:600; font-size:clamp(32px,9.4vw,76px); line-height:1.02; letter-spacing:-.035em; }
   h2 .hand{ font-size:1.14em; }
@@ -374,6 +385,7 @@ a{color:inherit}
 </defs></svg>
 
 <section class="hero" data-screen="1">
+  <div class="sf" id="sf"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19"/><path class="nd" d="M24 9l5 15h-10z"/><circle cx="24" cy="24" r="2" fill="#5a1c36" stroke="none"/></svg><div><b>Лучше открыть в Safari</b><small>Там всё плавно, а календарь добавится сразу. Или: ⋯ вверху → «Открыть в Safari»</small></div><a class="go" id="sf-go" href="#">Открыть</a><button class="x" id="sf-x" type="button" aria-label="Закрыть">×</button></div>
   <div class="txt">
     <div class="eyebrow reveal">Приглашение · вторник, 8 декабря</div>
     <h1 class="reveal d1">Ты рассказала мне сон.<br>Давай <span class="hand"><svg class="flower" id="f1" aria-hidden="true"></svg>накроем</span> для него стол.</h1>
@@ -899,6 +911,13 @@ if (/Instagram|FBAN|FBAV|Line\/|VK/i.test(navigator.userAgent)) {
     });
     const upd = () => d.classList.toggle("off", innerHeight + scrollY >= document.documentElement.scrollHeight - 60);
     addEventListener("scroll", upd, { passive: true }); addEventListener("resize", upd); upd();
+  })();
+  /* подсказка «открой в Safari» — только для ссылки с ?tg (её отправляем в Телеграме) */
+  (function () {
+    if (!IS_APPLE || !/[?&]tg/.test(location.search)) return;
+    const sf = $("sf"); sf.classList.add("on");
+    $("sf-go").href = "x-safari-https://" + location.host + location.pathname + "?s=1";
+    $("sf-x").addEventListener("click", () => { sf.style.display = "none"; });
   })();
 </script>
 </body>
