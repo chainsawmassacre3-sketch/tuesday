@@ -628,10 +628,8 @@ const _t0 = Date.now();
 function track(event, value) {
   if (!TRACK_URL || _notrack) return;
   const body = JSON.stringify({ event, value, sid: _sid, sec: Math.round((Date.now() - _t0) / 1000) });
-  const blob = new Blob([body], { type: "text/plain" });
-  if (!(navigator.sendBeacon && navigator.sendBeacon(TRACK_URL, blob))) {
-    fetch(TRACK_URL, { method: "POST", body, keepalive: true }).catch(() => {});
-  }
+  if (event === "leave" && navigator.sendBeacon) { try { if (navigator.sendBeacon(TRACK_URL, new Blob([body], { type: "text/plain" }))) return; } catch (e) {} }
+  fetch(TRACK_URL, { method: "POST", body, keepalive: true, mode: "no-cors", headers: { "Content-Type": "text/plain" } }).catch(() => {});
 }
 const pick = (what, value) => track("pick", what + ": " + value);
 
