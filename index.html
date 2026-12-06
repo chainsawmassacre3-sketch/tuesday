@@ -92,7 +92,7 @@ a{color:inherit}
   em{ font-family:"Cormorant Garamond",Georgia,serif; font-style:italic; font-weight:500; color:var(--raspberry); }
   section{ position:relative; padding:0 8vw; }
   .down{ position:fixed; right:16px; bottom:18px; z-index:20; width:54px; height:54px; border-radius:50%; background:var(--wine); color:var(--cream); display:grid; place-items:center; box-shadow:0 8px 22px rgba(90,28,54,.35); transition:opacity .3s, transform .3s; }
-  .down.ret{ width:auto; padding:0 18px 0 20px; gap:8px; border-radius:999px; font-weight:700; font-size:15px; }
+  .down.ret{ display:flex; align-items:center; width:auto; padding:0 18px 0 20px; gap:8px; border-radius:999px; font-weight:700; font-size:15px; }
   .down .tx{ display:none; }
   .down.ret .tx{ display:inline; }
   .down svg{ width:24px; height:24px; animation:nudge 2s ease-in-out infinite; }
@@ -353,7 +353,7 @@ a{color:inherit}
   .lx{ display:block; margin:22px auto 0; padding:16px 34px; border-radius:999px; background:var(--wine); color:var(--cream); font-weight:600; font-size:15px; opacity:0; animation:lup .8s 6.4s forwards; }
   .sub2{ font-size:12px; letter-spacing:.24em; text-transform:uppercase; color:var(--muted); margin-top:30px; }
   .sub2 + .opts{ margin-top:12px; }
-  .own{ display:flex; gap:10px; margin-top:12px; max-width:620px; }
+  .own{ display:flex; gap:10px; margin-top:26px; max-width:620px; }
   .own input{ flex:1; min-width:0; background:transparent; border:1.5px dashed rgba(90,28,54,.35); border-radius:999px; padding:15px 20px; color:var(--ink); font:400 16px Onest,sans-serif; outline:none; }
   .own input:focus{ border-style:solid; border-color:var(--raspberry); }
   .own input::placeholder{ color:#b58a9b; }
@@ -390,7 +390,7 @@ a{color:inherit}
 </defs></svg>
 
 <section class="hero" data-screen="1">
-  <div class="sf" id="sf"><div class="top"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19"/><path class="nd" d="M24 9l5 15h-10z"/><circle cx="24" cy="24" r="2" fill="#5a1c36" stroke="none"/></svg><b>Открой в Safari</b></div><p>Здесь страница работает с ошибками и дёргается. Её нужно открыть в Safari. Нажми кнопку.</p><a class="go" id="sf-go" href="#">Открыть в Safari</a><small>Не открылось? Нажми ⋯ вверху и выбери «Открыть в Safari».</small><button class="x" id="sf-x" type="button">Остаться здесь</button></div>
+  <div class="sf" id="sf"><div class="top"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19"/><path class="nd" d="M24 9l5 15h-10z"/><circle cx="24" cy="24" r="2" fill="#5a1c36" stroke="none"/></svg><b>Открой в Safari</b></div><p>Здесь страница работает с ошибками и дёргается. Её нужно открыть в Safari. Нажми кнопку.</p><a class="go" id="sf-go" href="#">Открыть в Safari</a><small>Не открылось? Нажми ⋯ вверху и выбери «Открыть в Safari».</small></div>
   <div class="txt">
     <div class="eyebrow reveal">Приглашение · вторник, 8 декабря</div>
     <h1 class="reveal d1">Ты рассказала мне сон.<br>Давай <span class="hand"><svg class="flower" id="f1" aria-hidden="true"></svg>накроем</span> для него стол.</h1>
@@ -639,7 +639,7 @@ const pick = (what, value) => track("pick", what + ": " + value);
 const IS_APPLE = /iPhone|iPad|iPod|Macintosh/i.test(navigator.userAgent);
 const GCAL = t => "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent("Ужин") +
   "&dates=20261208T" + String(+t.slice(0, 2) - 5).padStart(2, "0") + t.slice(2) + "00Z/20261208T190000Z" +
-  "&details=" + encodeURIComponent("Вторник, 8 декабря. Окончание не планируется.") + "&location=" + encodeURIComponent("Место — сюрприз");
+  "&details=" + encodeURIComponent("Вторник, 8 декабря. Окончание не планируется.") + "&location=" + encodeURIComponent("Наш мир");
 const ICSW = t => "webcal://" + location.host + new URL("ics/dinner-" + t + ".ics", location.href).pathname;
 const ICS = t => "ics/dinner-" + t + ".ics";
 const TIMES = { "1900": "19:00", "1930": "19:30", "2000": "20:00", "2030": "20:30" };
@@ -931,7 +931,6 @@ if (/Instagram|FBAN|FBAV|Line\/|VK/i.test(navigator.userAgent)) {
     if (!IS_APPLE || !/[?&]tg(&|=|$)/.test(location.search)) return;
     const sf = $("sf"); sf.classList.add("on"); document.documentElement.style.overflow = "hidden";
     $("sf-go").href = "x-safari-https://" + location.host + location.pathname + "?s=1";
-    $("sf-x").addEventListener("click", () => { sf.style.display = "none"; document.documentElement.style.overflow = ""; });
   })();
 </script>
 </body>
