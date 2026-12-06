@@ -72,21 +72,15 @@ a{color:inherit}
 .sw-in{position:sticky;top:0;height:100svh;display:flex;align-items:center;padding:0 8vw}
 .sw-text span{transition:opacity .3s}
 
-@media (prefers-reduced-motion:reduce){
-  *{animation:none!important;transition:none!important}
-  .reveal{opacity:1;transform:none}
-  html{scroll-behavior:auto}
-}
-
   :root{ --cream:#fff6f1; --blush:#fbdfe0; --petal:#f5aebb; --rose:#e97790; --raspberry:#c23b63; --wine:#5a1c36; --ink:#4a1730; --muted:#a2788a; }
   body{ background:var(--cream); color:var(--ink); font-family:Onest,-apple-system,"Segoe UI",sans-serif; }
   .hand{ font-family:Caveat,"Segoe Script",cursive; font-weight:700; color:var(--raspberry); letter-spacing:0; }
   em{ font-family:"Cormorant Garamond",Georgia,serif; font-style:italic; font-weight:500; color:var(--raspberry); }
   section{ position:relative; padding:0 8vw; }
-  /* страница «примагничивается» к этапам: длинный свайп не перелистывает через этап */
-  html{ scroll-snap-type:y mandatory; }
-  .hero,.plan,.sw{ scroll-snap-align:start; }
-  .pick,.final{ scroll-snap-align:start; scroll-snap-stop:always; }
+  .down{ position:fixed; right:16px; bottom:18px; z-index:20; width:54px; height:54px; border-radius:50%; background:var(--wine); color:var(--cream); display:grid; place-items:center; box-shadow:0 8px 22px rgba(90,28,54,.35); transition:opacity .3s, transform .3s; }
+  .down svg{ width:24px; height:24px; animation:nudge 2s ease-in-out infinite; }
+  .down.off{ opacity:0; pointer-events:none; transform:translateY(12px); }
+  @keyframes nudge{ 50%{ transform:translateY(4px); } }
   .eyebrow{ font-size:12px; letter-spacing:.26em; text-transform:uppercase; color:var(--muted); margin-bottom:20px; }
   h2{ font-weight:600; font-size:clamp(32px,9.4vw,76px); line-height:1.02; letter-spacing:-.035em; }
   h2 .hand{ font-size:1.14em; }
@@ -609,6 +603,11 @@ function track(event, value) {
 }
 const pick = (what, value) => track("pick", what + ": " + value);
 
+/* iPhone/iPad/Mac Safari сами предлагают «Добавить» для .ics; на Android и ПК — ссылка в Google Календарь */
+const IS_APPLE = /iPhone|iPad|iPod|Macintosh/i.test(navigator.userAgent);
+const GCAL = t => "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent("Ужин") +
+  "&dates=20261208T" + String(+t.slice(0, 2) - 5).padStart(2, "0") + t.slice(2) + "00Z/20261208T190000Z" +
+  "&details=" + encodeURIComponent("Вторник, 8 декабря. Окончание не планируется.") + "&location=" + encodeURIComponent("Место — сюрприз");
 const ICS = t => "ics/dinner-" + t + ".ics";
 const TIMES = { "1900": "19:00", "1930": "19:30", "2000": "20:00", "2030": "20:30" };
 
@@ -642,14 +641,21 @@ const CARN = ["#fcdde1", "#f9c7cf", "#f5aebb", "#f093a6", "#e97790", "#de5c7c", 
 /* ---------- появление блоков + учёт просмотренных экранов ---------- */
 const _seen = new Set();
 const _sections = [...document.querySelectorAll("[data-screen]")];
-const _io = new IntersectionObserver(es => es.forEach(e => {
-  if (!e.isIntersecting) return;
-  e.target.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
-  const n = e.target.dataset.screen;
-  if (!_seen.has(n)) { _seen.add(n); if (n !== "1") track("screen", n); }
-}), { threshold: 0, rootMargin: "0px 0px -12% 0px" });
-_sections.forEach(s => _io.observe(s));
-document.querySelectorAll(".reveal").forEach(el => { if (!el.closest("[data-screen]")) _io.observe(el.parentElement); });
+function _check() {
+  const H = innerHeight;
+  _sections.forEach(s => {
+    const r = s.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > H * 0.88) return;
+    s.querySelectorAll(".reveal:not(.in)").forEach(el => el.classList.add("in"));
+    const n = s.dataset.screen;
+    if (!_seen.has(n)) { _seen.add(n); if (n !== "1") track("screen", n); }
+  });
+}
+addEventListener("scroll", _check, { passive: true });
+addEventListener("resize", _check);
+addEventListener("load", _check);
+setInterval(_check, 400);
+_check();
 track("open");
 addEventListener("pagehide", () => track("leave", _seen.size + "/" + _sections.length));
 
@@ -671,7 +677,7 @@ document.querySelectorAll(".marquee>div").forEach(d => { d.innerHTML = (d.innerH
     return { sec, spans: [...p.querySelectorAll("span")] };
   });
   if (!blocks.length) return;
-  const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const calm = false;
   let busy = false;
   function update() {
     busy = false;
@@ -714,6 +720,7 @@ if (/Instagram|FBAN|FBAV|Line\/|VK/i.test(navigator.userAgent)) {
 }
 
 </script>
+<button class="down" id="down" type="button" aria-label="Дальше"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></button>
 <script>
   carnation(document.getElementById("f1"), ["#fde4e8","#fbd3da","#f8c0ca","#f5aebb","#f093a6","#e97790","#d9536f","#b8305a","#8d1f45"]);
   carnation(document.getElementById("f2"), CARN);
@@ -823,7 +830,8 @@ if (/Instagram|FBAN|FBAV|Line\/|VK/i.test(navigator.userAgent)) {
   single($("times"), v => {
     time = v; setClock(v); $("t-when").textContent = "вторник, 8 декабря · " + TIMES[v];
     say("say5", "Записано. Остальное — за мной.");
-    cta.href = ICS(v); cta.classList.remove("disabled"); hint.textContent = "Откроется окно — нажми «Добавить»";
+    if (IS_APPLE) { cta.href = ICS(v); cta.removeAttribute("target"); } else { cta.href = GCAL(v); cta.target = "_blank"; cta.rel = "noopener"; }
+    cta.classList.remove("disabled"); hint.textContent = IS_APPLE ? "Откроется окно — нажми «Добавить»" : "Откроется календарь — нажми «Сохранить»";
     pick("время", TIMES[v]); track("time", TIMES[v]);
   });
   cta.addEventListener("click", e => {
@@ -863,6 +871,16 @@ if (/Instagram|FBAN|FBAV|Line\/|VK/i.test(navigator.userAgent)) {
   document.addEventListener("click", () => setTimeout(refresh, 0));
   document.addEventListener("keydown", e => { if (e.key === "Enter") setTimeout(refresh, 50); });
   refresh();
+  /* стрелка «вниз»: к следующему экрану */
+  (function () {
+    const d = $("down"), secs = [...document.querySelectorAll("[data-screen]")];
+    d.addEventListener("click", () => {
+      const nx = secs.find(x => x.getBoundingClientRect().top > 24);
+      if (nx) nx.scrollIntoView({ behavior: "smooth" }); else scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" });
+    });
+    const upd = () => d.classList.toggle("off", innerHeight + scrollY >= document.documentElement.scrollHeight - 60);
+    addEventListener("scroll", upd, { passive: true }); addEventListener("resize", upd); upd();
+  })();
 </script>
 </body>
 </html>
